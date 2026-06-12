@@ -14,7 +14,10 @@ class ArtworkLocation(Base):
     """작품 위치 이력 Entity — Artwork Aggregate 소속"""
 
     __tablename__ = "artwork_locations"
-    __table_args__ = (Index("ix_artwork_locations_place_id", "place_id"),)
+    __table_args__ = (
+        Index("ix_artwork_locations_place_id", "place_id"),
+        Index("ix_artwork_locations_artwork_id", "artwork_id"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
