@@ -25,6 +25,7 @@ class Institution(BaseEntity):
     description_en: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     description_ko: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     wikidata_id: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    image_url: Mapped[Optional[str]] = mapped_column(String, nullable=True)
 
     @classmethod
     def create(
@@ -37,6 +38,7 @@ class Institution(BaseEntity):
         description_en: Optional[str] = None,
         description_ko: Optional[str] = None,
         wikidata_id: Optional[str] = None,
+        image_url: Optional[str] = None,
     ) -> "Institution":
         return cls(
             id=uuid.uuid4(),
@@ -48,4 +50,5 @@ class Institution(BaseEntity):
             description_en=description_en,
             description_ko=description_ko,
             wikidata_id=wikidata_id,
+            image_url=image_url,
         )
